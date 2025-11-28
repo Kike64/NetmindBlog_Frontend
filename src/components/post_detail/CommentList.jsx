@@ -1,6 +1,7 @@
 import { Paper, Typography } from "@mui/material";
 
 export default function CommentList({ comments }) {
+    // Si no hay comentarios, mostrar mensaje
   if (comments.length === 0) {
     return (
       <Typography variant="body2" sx={{ opacity: 0.6 }}>
@@ -11,6 +12,7 @@ export default function CommentList({ comments }) {
 
   return (
     <>
+    {/* Render lista de comentarios */}
       {comments.map((c) => (
         <Paper key={c.idComment} sx={{ p: 2, mb: 1 }} elevation={2}>
           <Typography variant="body2" sx={{ fontWeight: 600 }}>

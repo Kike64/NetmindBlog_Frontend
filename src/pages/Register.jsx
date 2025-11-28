@@ -11,6 +11,7 @@ export default function Register() {
     const [userName, setUserName] = useState("");
     const [password, setPassword] = useState("");
 
+    // Función para registrar un nuevo usuario
     const registerUser = async () => {
         if (!name || !lastName || !userName || !password) return;
 
@@ -33,6 +34,7 @@ export default function Register() {
         <Box p={4} maxWidth={700} margin="auto">
             <Paper sx={{ p: 3 }} elevation={12}>
 
+                {/* Formulario de registro */}
                 <Box display="flex" gap={2} mb={2} mt={2}>
                     <TextField
                         label="Nombre"

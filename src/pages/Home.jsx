@@ -13,12 +13,14 @@ export default function Home() {
 
     const fullName = localStorage.getItem("fullName");
 
+    // Verificar si el usuario está autenticado y cargar posts al montar el componente
     useEffect(() => {
         const token = localStorage.getItem("token");
         if (!token) navigate("/login");
         loadPosts();
     }, []);
 
+    // Función para cargar posts desde la API
     const loadPosts = async () => {
         try {
             const res = await api.get("/Post");
@@ -28,12 +30,14 @@ export default function Home() {
         }
     };
 
+    // Función para cerrar sesión
     const logout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("fullName");
         navigate("/login");
     };
 
+    // Función para crear un nuevo post
     const createPost = async (title, content, bannerBase64) => {
         try {
             await api.post("/Post", {
@@ -42,6 +46,7 @@ export default function Home() {
                 bannerImage: bannerBase64
             });
 
+            // Recargar posts después de publicar uno nuevo
             loadPosts();
         } catch {
             console.log("Error al publicar");
@@ -57,6 +62,7 @@ export default function Home() {
                 NetMindBlog
             </Typography>
 
+            {/* Componente para crear un nuevo post */}
             <PostCreator onPublish={createPost} />
 
             <Typography variant="h5" mb={2}>

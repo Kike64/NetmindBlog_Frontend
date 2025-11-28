@@ -4,9 +4,11 @@ import { useNavigate } from "react-router-dom";
 export default function PostList({ posts }) {
     const navigate = useNavigate();
 
+    // Si no hay posts, mostrar mensaje
     if (posts.length === 0)
         return <Typography variant="h5">No hay publicaciones aún.</Typography>;
 
+    // Renderizar lista de posts
     return (
         <>
             {posts.map((p) => (
@@ -16,6 +18,7 @@ export default function PostList({ posts }) {
                     elevation={12}
                     onClick={() => navigate(`/post/${p.idPost}`)}
                 >
+                    {/* Encabezado del post con fecha y autor */}
                     <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
                         <Typography variant="body2" sx={{ fontWeight: 500 }}>
                             {new Date(p.createdAt).toISOString().split("T")[0]}
@@ -25,7 +28,8 @@ export default function PostList({ posts }) {
                             {p.userName}
                         </Typography>
                     </Box>
-
+                    
+                    {/* Título, preview de contenido y número de comentarios */}
                     <Typography variant="h6" sx={{ fontWeight: "bold" }}>
                         {p.title}
                     </Typography>

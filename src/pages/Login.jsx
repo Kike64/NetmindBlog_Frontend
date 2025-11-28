@@ -11,6 +11,7 @@ export default function Login() {
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
 
+    // Función para manejar el inicio de sesión
     const handleLogin = async () => {
         try {
             setError("");
@@ -35,6 +36,7 @@ export default function Login() {
 
     return (
         <Box p={4} maxWidth={500} margin="auto">
+            {/* Formulario de inicio de sesión */}
             <Paper sx={{ padding: 4}} elevation={12}>
                 <Typography variant="h5" mb={2}>
                     Prueba Tecnica

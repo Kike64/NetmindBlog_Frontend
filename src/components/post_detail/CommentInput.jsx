@@ -2,8 +2,10 @@ import { Box, TextField, IconButton } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 
 export default function CommentInput({ value, onChange, onSend }) {
+    // Render caja de comentario
   return (
     <Box sx={{ position: "relative" }}>
+        {/* Caja de texto para escribir comentario */}
       <TextField
         fullWidth
         multiline
@@ -13,7 +15,7 @@ export default function CommentInput({ value, onChange, onSend }) {
         onChange={(e) => onChange(e.target.value)}
         sx={{ paddingRight: "70px" }} 
       />
-
+        {/* Botón para enviar comentario */}
       <Box
         sx={{
           position: "absolute",

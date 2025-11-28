@@ -9,11 +9,13 @@ export default function PostCreator({ onPublish }) {
     const [content, setContent] = useState("");
     const [banner, setBanner] = useState({ file: null, base64: null });
 
+    // Manejar cambio de archivo
     const handleFileChange = (file) => {
         if (!file) return;
 
         const reader = new FileReader();
 
+        // leer archivo como base64
         reader.onload = () => {
             const pureBase64 = reader.result.split(",")[1];
             setBanner({
@@ -25,6 +27,7 @@ export default function PostCreator({ onPublish }) {
         reader.readAsDataURL(file);
     };
 
+    // Publicar post
     const publish = () => {
         if (!title.trim() || !content.trim()) return;
         onPublish(title, content, banner.base64);
@@ -33,8 +36,12 @@ export default function PostCreator({ onPublish }) {
         setBanner({ file: null, base64: null });
     };
 
+    // Render
     return (
+        // Contenedor principal
         <Paper sx={{ p: 2, mb: 3 }} elevation={12}>
+
+            {/* Título de post a crear*/}
             <TextField
                 label="Título"
                 fullWidth
@@ -42,8 +49,10 @@ export default function PostCreator({ onPublish }) {
                 onChange={(e) => setTitle(e.target.value)}
                 sx={{ mb: 2 }}
             />
-
+            
+            {/* Contenido de post a crear*/}
             <Box sx={{ position: "relative" }}>
+                {}
                 <FormControl fullWidth variant="outlined">
                     <InputLabel htmlFor="contenido">Contenido</InputLabel>
 
@@ -74,7 +83,7 @@ export default function PostCreator({ onPublish }) {
                     </IconButton>
                 </Box>
             </Box>
-
+            {/* Mostrar nombre de archivo si hay uno seleccionado */}
             {banner.file && (
                 <Typography
                     variant="body2"
