@@ -54,7 +54,14 @@ export default function Home() {
     };
 
     return (
-        <Box p={4} maxWidth={900} margin="auto">
+        <Box sx={{
+            px: { xs: 2, sm: 3, md: 4 }, // padding horizontal responsivo
+            py: { xs: 2, sm: 3, md: 4 }, // padding vertical responsivo
+            width: "100%",
+            maxWidth: { xs: "95%", sm: 700, md: 900 },
+            margin: "0 auto", // centrado horizontal
+            boxSizing: "border-box"
+        }}>
 
             <HeaderUser fullName={fullName} onLogout={logout} />
 
@@ -69,6 +76,7 @@ export default function Home() {
                 Últimos Artículos
             </Typography>
 
+            {/* Componente para listar los posts */}
             <PostList posts={posts} />
         </Box>
     );

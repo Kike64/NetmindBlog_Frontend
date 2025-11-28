@@ -14,12 +14,20 @@ export default function PostList({ posts }) {
             {posts.map((p) => (
                 <Paper
                     key={p.idPost}
-                    sx={{ p: 2, mb: 2, cursor: "pointer", display: "flex", flexDirection: "column" }}
+                    sx={{
+                        p: 2,
+                        mb: 2,
+                        cursor: "pointer",
+                        display: "flex",
+                        flexDirection: "column",
+                        width: "100%", 
+                        boxSizing: "border-box",
+                    }}
                     elevation={12}
                     onClick={() => navigate(`/post/${p.idPost}`)}
                 >
                     {/* Encabezado del post con fecha y autor */}
-                    <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
+                    <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1, flexWrap: "wrap" }}>
                         <Typography variant="body2" sx={{ fontWeight: 500 }}>
                             {new Date(p.createdAt).toISOString().split("T")[0]}
                         </Typography>
@@ -28,13 +36,13 @@ export default function PostList({ posts }) {
                             {p.userName}
                         </Typography>
                     </Box>
-                    
+
                     {/* Título, preview de contenido y número de comentarios */}
-                    <Typography variant="h6" sx={{ fontWeight: "bold" }}>
+                    <Typography variant="h6" sx={{ fontWeight: "bold", wordBreak: "break-word" }}>
                         {p.title}
                     </Typography>
 
-                    <Typography sx={{ color: "text.secondary", mb: 2 }}>
+                    <Typography sx={{ color: "text.secondary", mb: 2, wordBreak: "break-word" }}>
                         {p.contentPreview}
                     </Typography>
 
